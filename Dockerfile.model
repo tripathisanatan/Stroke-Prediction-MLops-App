@@ -1,0 +1,24 @@
+FROM python:3.10-slim
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends gcc && rm -rf /var/lib/apt/lists/*
+
+# Pinned deps that match your training env
+RUN pip install --no-cache-dir \
+    mlflow==2.14.1 \
+    scikit-learn==1.2.2 \
+    numpy==1.24.3 \
+    cloudpickle==2.2.1 \
+    psutil==7.1.0
+
+# (optional) sane defaults so a missing .env doesn’t instantly crash
+ENV MODEL_NAME=Stroke-Risk-Model
+ENV MODEL_STAGE=Production
+ENV MLFLOW_TRACKING_URI=http://host.docker.internal:5001
+ENV MLFLOW_REGISTRY_URI=http://host.docker.internal:5001
+
+EXPOSE 6000
+
+# Use stage lookup; avoid pyenv/conda
+CMD bash -lc "mlflow models serve \
+  -m models:/${MODEL_NAME}/${MODEL_STAGE} \
+  -h 0.0.0.0 -p 6000 --env-manager=local"

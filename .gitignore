@@ -1,0 +1,41 @@
+# Python cache & compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+mlenv/
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Local environment and secrets
+.env
+.env.*
+!env.example
+
+# MLflow and artifacts
+mlruns/
+mlartifacts/
+artifacts/
+mlflow.db
+
+# Logs
+logs/
+*.log
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build & packaging
+*.egg-info/
+build/
+dist/
+
+# Docker stuff
+*.pid

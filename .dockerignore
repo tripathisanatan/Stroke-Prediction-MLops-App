@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+env/
+mlenv/
+.mlruns/
+mlruns/
+.git/
+.gitignore
+*.log
+**/.ipynb_checkpoints/

@@ -1,0 +1,31 @@
+services:
+  model-server:
+    image: python:3.10-slim
+    container_name: stroke-model
+    working_dir: /app
+    ports:
+      - "6000:6000"
+    volumes:
+      - .:/app
+    command: >
+      bash -c "
+        pip install --no-cache-dir mlflow==2.14.1 scikit-learn==1.2.2 cloudpickle==2.2.1 psutil==7.1.0 numpy==1.24.3 &&
+        mlflow models serve -m models:/Stroke-Risk-Model/Production -h 0.0.0.0 -p 6000 --env-manager=local
+      "
+    environment:
+      - MLFLOW_TRACKING_URI=http://host.docker.internal:5001
+    restart: unless-stopped
+
+  stroke-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: stroke-app
+    ports:
+      - "5000:5000"
+    environment:
+      - USE_REMOTE_MODEL=true
+      - MLFLOW_MODEL_URL=http://model-server:6000/invocations
+    depends_on:
+      - model-server
+    restart: unless-stopped
