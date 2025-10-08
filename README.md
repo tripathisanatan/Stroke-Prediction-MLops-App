@@ -1,7 +1,4 @@
-Perfect 🚀 — here’s a **professional `README.md` template** you can directly save in your project root.
-It’s written to impress in interviews, demos, and portfolio reviews 👇
 
----
 
 ## 🧠 Stroke Prediction MLops Project
 
